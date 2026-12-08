@@ -1,0 +1,429 @@
+% !TeX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage{longtable}[=v4.13]
+\usepackage[margin=25mm]{geometry}
+\usepackage{capt-of}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[section]{placeins}
+\usepackage{colortbl,graphicx}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,needspace}
+\usepackage{xcolor,hyperref,textcomp}
+\hypersetup{hidelinks,pdftitle={A Codeword-Pair Criterion for Residual Minimum Distance with Applications to Optimal Binary Linear Codes}}
+\setlength{\emergencystretch}{3em}
+\theoremstyle{plain}
+\newtheorem{resthm}{Theorem}[section]
+\renewcommand{\theresthm}{\thesection.\arabic{resthm}}
+\newtheorem{resproposition}[resthm]{Proposition}
+\newtheorem{rescorollary}[resthm]{Corollary}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\F}{\mathbb F_2}
+\theoremstyle{definition}
+\newtheorem{resexample}[resthm]{Example}
+\newtheorem{resremark}[resthm]{Remark}
+\title{A Codeword-Pair Criterion for Residual Minimum Distance with Applications to Optimal Binary Linear Codes}
+\author{}
+% Author names, affiliations, and funding can be supplied before submission.
+\date{}
+\interdisplaylinepenalty=2500
+\input{supplementary/parent_first_experiment/bklc_n100_figure_counts.tex}
+\input{supplementary/parent_first_experiment/bklc_n100_table_counts.tex}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+The purpose of this work is to select codeword supports in a binary linear code whose deletion gives a residual minimum distance above the classical bound. Two words of the same weight in the same parent can yield different residual distances. We distinguish them using the parent words that occur in pairs with a given sum. Let $c$ have weight $w<2d$, where $d$ is the parent minimum distance. The smallest total weight of two nonzero parent words with sum $c$ is $w+2d_R$, where $d_R$ is the minimum distance after deleting the support of $c$. This gives an exact test for a strict improvement over the classical bound with the same parity information. For \BklcIneqCount{} parent length--dimension pairs in Magma's Best Known Linear Codes (BKLC) database, we obtain an optimal residual code of minimum distance at least three that exceeds the classical bound and is permutation-inequivalent to the database code of the same length and dimension.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Binary linear codes, residual codes, minimum distance, puncturing.
+
+\section{Introduction}
+
+A residual code is obtained by choosing a nonzero codeword and deleting its nonzero coordinates from every word of the parent code. One use of this construction is to rule out proposed code parameters. If a binary $[n,k,d]$ code with $k\ge2$ exists, deletion on the support of a minimum-weight word gives a code of length $n-d$, dimension $k-1$, and minimum distance at least $\lceil d/2\rceil$~\cite{dodunekov}. If no code with these properties exists, neither can the proposed parent. Iterating the same argument gives the binary Griesmer bound $n\ge\sum_{i=0}^{k-1}\lceil d/2^i\rceil$, a necessary condition on $(n,k,d)$~\cite{griesmer}. Shi, Li, Helleseth, and Kim used residual codes and the weight restrictions imposed by self-orthogonality to prove nonexistence results for binary self-orthogonal codes~\cite{so-griesmer}. Bouyuklieva and Bouyukliev used classification by residual extension to rule out a binary $[41,14,14]$ code~\cite{res-classification}. The same relationship between a parent and a shorter code also guides constructions. Bouyukliev, Grassl, and Varbanov used residuals as a starting point for constructing longer quaternary codes~\cite{bouyukliev}. Grassl and White constructed good codes by selecting coordinates to puncture~\cite{grassl-white}, and Ohara, Takita, and Morii used low-weight codewords to guide puncturing for binary codes~\cite{ohara}. A related question is what minimum distance can be attained within a given parent. Freibert and Kim studied this question for chains of subcodes of binary self-dual codes~\cite{freibert-kim}.
+
+For a residual construction from a fixed binary parent $C$, each candidate codeword specifies a support to delete. Consider two such words of weight $w<2d$. Every resulting code has length $n-w$ and dimension $k-1$. The classical residual bound guarantees minimum distance at least $d-\lfloor w/2\rfloor$, rounded up to an even integer if the residual is known to be even. Thus candidates with the same parity information receive the same guarantee. What can distinguish their distances is the location of the deleted coordinates. A parent word loses one unit of weight for each of its nonzero coordinates in the deletion support. A support that removes many such coordinates from one word can leave a light nonzero residual word, even when another support of the same size gives a larger minimum distance. To see precisely what a given support removes, fix a deletion word $c$ and consider the pairs it defines in $C$. The words $x$ and $x+c$ agree on every retained coordinate. On each deleted coordinate exactly one of them is nonzero. If their common residual word has weight $r$, their total parent weight is therefore $w+2r$. Every nonzero residual word arises from such a pair of nonzero words. The classical lower bound uses the fact that both members weigh at least $d$. For a particular $c$, we can also determine which low-weight words actually occur together. It is the lightest pair with sum $c$ that decides whether the classical bound is attained or exceeded.
+
+In this paper we use this observation to give an exact test for selecting the support before forming the residual generator matrix. To certify a residual distance of at least $D$, it suffices to rule out pairs of nonzero parent words with sum $c$ and total weight below $w+2D$. Any such pair exhibits a residual word of weight below $D$. To look for one, we can start with the lighter member and check its unique partner $x+c$. At fixed $w$ and $D$, the same list of low-weight parent words can be used for several deletion candidates. Taking $D$ one above the classical guarantee tests for a strict gain. Taking $D$ equal to a known upper bound at length $n-w$ and dimension $k-1$ certifies optimality whenever the test succeeds. Theorem~\ref{thm:main} formalizes the criterion. When the length is also a choice, we test deletion weights in increasing order to find the first at which the best residual distance exceeds the strongest classical guarantee at that weight. This gives the longest residual with such a gain. We apply the construction to binary parents in Magma's BKLC database. Table~\ref{tab:first-optimal} lists \BklcIneqCount{} parent length--dimension pairs yielding an optimal residual of minimum distance at least three that exceeds the classical bound and is permutation-inequivalent to the database code of the same length and dimension.
+
+\Needspace{10\baselineskip}
+\section{Preliminaries}\label{sec:preliminaries}
+Throughout, $\F$ denotes the binary field, and $\wt(x)$ is the Hamming
+weight of $x$. A binary $[n,k,d]$ code is a $k$-dimensional subspace of
+$\F^n$ with minimum distance $d(C)=d$. Write $d_2(n,k)$ for the largest
+possible minimum distance of a binary linear code of length $n$ and
+dimension $k$.
+
+Let $C\le\F^n$ be a binary linear $[n,k,d]$ code with $k\ge2$.
+Choose a nonzero codeword $c$ of weight $w<2d$ and set
+$S=\operatorname{supp}(c)$. Let $\pi_c$ delete the coordinates in $S$
+and let $J$ be the retained coordinates in their original order. If $G$ is a generator matrix of $C$ and
+$G_J$ is its restriction to the columns in $J$, the residual code is
+\[
+ R=\Res(C,c)=\pi_c(C)=\operatorname{rowspan}_{\F}(G_J).
+\]
+Write $d_R=d(R)$ for the minimum distance of $R$. This is the classical
+residual construction~\cite{dodunekov}.
+
+For $x\in C$, the words $x$ and $x+c$ are complementary on $S$
+and agree on $J$. Thus
+\begin{equation}\label{eq:identity}
+ \wt(x)+\wt(x+c)=w+2\wt(\pi_c(x)).
+\end{equation}
+
+To see what this identity implies for the residual parameters, suppose
+$x\in C\setminus\{0,c\}$ projects to zero. Both $x$ and $x+c$ have weight
+at least $d$, so~\eqref{eq:identity} would give $2d\le w$. Hence the kernel
+of $\pi_c$ is $\langle c\rangle$, and $R$ has length $n-w$ and dimension $k-1$.
+
+Each nonzero word of $R$ therefore has two nonzero preimages. Their total
+weight is at least $2d$, so~\eqref{eq:identity} gives the classical residual bound
+\[
+ d_R\ge\left\lceil(2d-w)/2\right\rceil=d-\lfloor w/2\rfloor.
+\]
+If every word of $R$ has even weight, rounding up to the next even integer
+gives $d_R\ge2\lceil(2d-w)/4\rceil$.
+
+The parity of the number of deleted ones is $x\cdot c$, so
+\[
+ \wt(\pi_c(x))\equiv\wt(x)+x\cdot c\pmod 2.
+\]
+The Euclidean hull of $C$ is $\operatorname{Hull}(C)=C\cap C^\perp$. For an even parent $C$, the residual is even exactly when $c\in\operatorname{Hull}(C)$. In particular, a self-orthogonal parent has this
+property for every deletion word. If $w=d$ and $d\equiv2\pmod4$,
+the even bound is $2\lceil d/4\rceil=d/2+1$.
+
+\Needspace{6\baselineskip}
+\section{Certifying a residual distance from the parent code}\label{sec:bound}
+Let $G$ generate a binary $[n,k,d]$ code $C$ with $k\ge2$, and fix a word $c=uG$ of weight $0<w<2d$. Its nonzero coordinates specify the columns proposed for deletion. We first determine what their deletion guarantees, then use this criterion to compare different choices of $c$.
+
+\subsection{A criterion for improving the classical bound}
+Fix $c$. The pairs $\{x,x+c\}$ with $x\in C\setminus\{0,c\}$
+are the preimages of the nonzero residual words. By~\eqref{eq:identity},
+the smallest pair weight sum determines the output distance:
+\[
+ d(\Res(C,c))=
+ \min_{x\in C\setminus\{0,c\}}
+ \frac{\wt(x)+\wt(x+c)-w}{2}.
+\]
+Let $d_{\mathrm{cl}}(c)$ denote the classical bound with even-weight rounding when the residual is even. Then
+\[
+ d(\Res(C,c))>d_{\mathrm{cl}}(c)
+ \quad\Longleftrightarrow\quad
+ \wt(x)+\wt(x+c)>w+2d_{\mathrm{cl}}(c)\quad\text{for every }x\in C\setminus\{0,c\}.
+\]
+To certify a lower bound on this minimum, form the parent weight
+classes $L_t=\{x\in C\setminus\{0\}:\wt(x)<t\}$. For cutoffs
+$a\le b$, test whether every $x\in L_a$ has $x+c\notin L_b$.
+Passing this test is precisely the condition $c\notin L_a+L_b$.
+The following theorem gives the distance guaranteed by deleting
+$\operatorname{supp}(c)$ once a family of such tests passes.
+Set $\rho_c=2$ if all residual weights are even and $\rho_c=1$ otherwise.
+
+
+\begin{resthm}[Residual construction with a certified minimum distance]\label{thm:main}
+Let $G$ generate a binary $[n,k,d]$ code $C$ with $k\ge2$, and choose
+$c=uG$ of weight $0<w<2d$. Let $m\ge1$ and suppose the
+integer cutoffs $a_i,b_i$ satisfy
+\[
+ d\le a_1\le\cdots\le a_m,\qquad b_1\ge\cdots\ge b_m,
+ \qquad a_i\le b_i,\quad c\notin L_{a_i}+L_{b_i}\quad(1\le i\le m).
+\]
+Delete the columns $j$ of $G$ for which $c_j=1$. The remaining
+matrix generates a residual $R$ with parameters $[n-w,k-1,d_R]$.
+Set $a_0=d$ and $M=\min\bigl(\{2a_m\}\cup\{a_{i-1}+b_i:1\le i\le m\}\bigr)$.
+Write $d_{\rm cl}(c)=\rho_c\lceil(2d-w)/(2\rho_c)\rceil$ for the classical guarantee with the same parity information. Then
+\begin{equation}\label{eq:main}
+ \boxed{d(R)\ge \rho_c\left\lceil\frac{M-w}{2\rho_c}\right\rceil}.
+\end{equation}
+A single admissible cutoff family with $M>w+2d_{\rm cl}(c)$ certifies a strict improvement over the classical bound for $c$.
+Every admissible family gives $M\ge2d$, and some finite family attains equality in the distance bound.
+\end{resthm}
+
+\begin{proof}
+As shown in Section~\ref{sec:preliminaries}, the projection has kernel $\langle c\rangle$ and image of dimension $k-1$ and length $n-w$. Each nonzero residual word has precisely two preimages $x$ and $x+c$. Conversely, both words in any nonzero pair summing to $c$ project to the same nonzero residual word.
+
+\smallskip
+\noindent\textit{The bound for a given family.}
+Let $p\le q$ be the weights of the two preimages of $y$. They agree
+outside the support of $c$ and are complementary on it. Hence
+\eqref{eq:identity} gives $p+q=w+2\wt(y)$.
+For any $a_i\le b_i$, the two preimages can be assigned to
+$L_{a_i}$ and $L_{b_i}$ exactly when $p<a_i$ and $q<b_i$.
+Indeed, the smaller weight may always be assigned to the smaller
+cutoff, and any assignment forces both strict inequalities.
+Thus the $i$th cutoff condition gives $p\ge a_i$ or $q\ge b_i$.
+
+If $p\ge a_m$, then $p+q\ge2a_m$. Otherwise, let $i$ be the
+first index with $p<a_i$. Then $p\ge a_{i-1}$ by the choice of $i$
+when $i>1$ and by the parent minimum $a_0=d$ when $i=1$.
+The $i$th cutoff gives $q\ge b_i$, so $p+q\ge a_{i-1}+b_i$.
+In all cases $p+q\ge M$. By~\eqref{eq:identity},
+$2\wt(y)=p+q-w\ge M-w$. Since $\wt(y)$ is a multiple of $\rho_c$,
+rounding up gives $\wt(y)\ge \rho_c\lceil(M-w)/(2\rho_c)\rceil$.
+This holds for every nonzero $y$, which proves~\eqref{eq:main}.
+
+\smallskip
+\noindent\textit{Attainment.}
+Put $d_R=d(R)$ and $t=w+2d_R$. By~\eqref{eq:identity},
+$t$ is the smallest preimage weight sum over nonzero residual
+words, so $t\ge2d$. If $t=2d$, the single pair $(d,d)$ is
+admissible since $L_d=\varnothing$, and it gives $M=2d=t$.
+If $t>2d$, choose
+\[
+ m=\lceil t/2\rceil-d,\qquad a_i=d+i,\qquad
+ b_i=t-d-i+1=t-a_{i-1}\quad(1\le i\le m).
+\]
+Here $m\ge1$, the $a_i$ increase, and the $b_i$ decrease.
+Also $2a_i\le2\lceil t/2\rceil\le t+1$, giving $a_i\le b_i$.
+If a pair from $L_{a_i}$ and $L_{b_i}$ sums to $c$, the pair
+projects to a nonzero residual word by the kernel argument.
+Its weight sum is at most $a_i+b_i-2=t-1$, contrary to the
+definition of $t$. All these cutoff pairs are therefore admissible.
+Since $a_{i-1}+b_i=t$ and $2a_m=2\lceil t/2\rceil\ge t$, they
+give $M=t$. In either case the bound in~\eqref{eq:main} is
+$\rho_c\lceil (t-w)/(2\rho_c)\rceil=d_R$, because $t-w=2d_R$ and
+$\rho_c$ divides $d_R$.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begingroup
+\subsection{Testing a candidate against a target distance}\label{sec:candidate-score}
+For a deletion word $c$ of weight $w$, write $J(c)=\{j:c_j=0\}$ in increasing
+order. Set $\rho_c=2$ if all rows of $G_{J(c)}$ have even weight,
+and $\rho_c=1$ otherwise. These rows generate the residual, so the
+test detects precisely when it is even. Let $\mathcal F_c$ be the
+cutoff families in Theorem~\ref{thm:main}, with weight-sum bound
+$M(\mathcal F)$ for a family $\mathcal F$. The strongest lower bound from these families is
+\begin{equation}\label{eq:score}
+ d_*(c)=\max_{\mathcal F\in\mathcal F_c}
+ \rho_c\left\lceil\frac{M(\mathcal F)-w}{2\rho_c}\right\rceil .
+\end{equation}
+Write $d_{\mathrm{cl}}(c)=\rho_c\lceil(2d-w)/(2\rho_c)\rceil$ for the
+parity-adjusted classical guarantee. Theorem~\ref{thm:main} gives
+\[
+ d(\Res(C,c))=d_*(c)\ge d_{\mathrm{cl}}(c).
+\]
+
+\paragraph{Testing a target distance.}
+For a trial distance $D$, set $t=w+2\rho_c\lfloor(D-1)/\rho_c\rfloor+1$.
+By~\eqref{eq:identity}, the test $d_*(c)\ge D$ passes exactly when
+$\wt(x)+\wt(x+c)\ge t$ for every $x\in C\setminus\{0,c\}$.
+Every violating pair has a lighter member (either member in a tie) of weight strictly below $t/2$. It therefore suffices to list the words $x\in C\setminus\{0,c\}$ with $2\wt(x)<t$ and check the weight of $x+c$ for each. A failing pair exhibits a residual word of weight below $D$. If every pair passes, the deletion certifies distance at least $D$. In particular, taking $D=d_{\mathrm{cl}}(c)+1$ tests for a strict gain for this candidate. The largest passing $D$ gives its exact residual distance.
+
+For a given list of the relevant parent words, the test takes one partner-weight check per listed word. The cost of obtaining a complete list depends on the parent. Direct enumeration visits $2^k$ messages, which can be expensive at large $k$. The list for a fixed threshold can be reused across deletion candidates.
+
+ \paragraph{Certifying an optimal improving residual.}
+Let $U$ be an integer upper bound on $d_2(n-w,k-1)$ with
+$U>d_{\mathrm{cl}}(c)$. Set $T=w+2(U-1)$. For the proposed deletion
+word $c$, the target $U$ is attained if and only if
+\begin{equation}\label{eq:optimal-deletion}
+ \wt(x+c)>T-\wt(x)
+ \quad\text{for all }x\in C\setminus\{0,c\}
+ \text{ with }\wt(x)\le\lfloor T/2\rfloor.
+\end{equation}
+Indeed, any residual word of weight at most $U-1$ lifts to a pair
+of total weight at most $T$, with at least one member of weight at
+most $\lfloor T/2\rfloor$. Conversely, a failing pair yields such a
+residual word. Passing the test gives $d_R\ge U$, and the upper bound
+forces $d_R=U$. This certifies optimality from one successful support.
+If $U>d_{\mathrm{cl}}^{\max}(w)$, it also certifies an improvement over
+the strongest classical guarantee at that deletion weight.
+
+\subsection{Selecting the longest improving residual and maximizing its distance}\label{sec:generator}
+At weight $w$, the candidates are $\mathcal D_w=\{c\in C:\wt(c)=w\}$.
+For each occurring weight $w\in\mathcal W=\{w:0<w<2d,\ \mathcal D_w\ne\varnothing\}$, compare the best distances for
+deletions of $w$ columns using the same parity rounding for both:
+\[
+ d_{\mathrm{cl}}^{\max}(w)=\max_{c\in\mathcal D_w}d_{\mathrm{cl}}(c),
+ \qquad
+ d_*^{\max}(w)=\max_{c\in\mathcal D_w}d_*(c).
+\]
+Write $B_w=d_{\mathrm{cl}}^{\max}(w)$. The parent words whose
+supports can be deleted for a strict gain at weight $w$ are exactly
+\begin{equation}\label{eq:improving-supports}
+ \displaystyle
+ \mathcal I_w=\mathcal D_w\setminus
+ \{x+y : x,y\in C\setminus\{0\},\ \wt(x)+\wt(y)\le w+2B_w\}.
+\end{equation}
+Indeed, if $x+y=c\in\mathcal D_w$, the pair projects to a nonzero
+residual word of weight $(\wt(x)+\wt(y)-w)/2$. To test membership for
+a given $c$, it suffices to check parent words $x$ with
+$\wt(x)\le\lfloor(w+2B_w)/2\rfloor$ and their partners $y=x+c$.
+The tests use the parent code, and row reduction is needed only for
+the selected residual generator.
+
+Scan the weights in increasing order and stop at the first nonempty $\mathcal I_w$:
+\[
+ \displaystyle
+ w_* = \min\{w\in\mathcal W:d_*^{\max}(w)>d_{\mathrm{cl}}^{\max}(w)\},
+ \qquad N=n-w_*.
+\]
+If this set is empty, no admissible deletion beats the classical maximum
+at its own weight. Otherwise $n-w_*$ is the longest length with a
+strict gain, since every smaller deletion weight has failed. At each weight, start with the classical bound $B_w$. Test whether the next candidate improves the best distance found so far by at least one. If it does, use binary search to find its exact distance, using the binary Griesmer bound~\cite{griesmer} and the tabulated upper bound at $(n-w,k-1)$.
+At $w_*$ choose
+\[
+ c_*\in\operatorname*{arg\,max}_{c\in\mathcal D_{w_*}}d_*(c).
+\]
+Break ties by the smallest message index
+$\sum_i u_i2^{i-1}$ and write the selected word as $c_*=u_*G$.
+
+\paragraph{Construction formula.}
+For the selected word $c_*$, the output is
+\[
+ \begin{aligned}
+ S_* &= \{j:(u_*G)_j=1\} &&\text{(delete these columns)},\\
+ G_R &= \operatorname{rref}_{\rm nz}\!\bigl(G_{J(c_*)}\bigr)
+     &&\text{(residual generator)},\\
+ [N,K,d_R] &= [n-w_*,\ k-1,\ d_*(c_*)]
+     &&\text{(residual parameters)}.
+ \end{aligned}
+\]
+The retained columns $J(c_*)$ are the complement of $S_*$. The operator
+$\operatorname{rref}_{\rm nz}$ takes reduced row echelon form over $\F$
+and removes the zero rows. The resulting code is $R=\operatorname{rowspan}_{\F}(G_R)$.
+\Needspace{9\baselineskip}
+\begin{rescorollary}[Distance at the selected length]
+If $w_*$ exists, the constructed code has length $N=n-w_*$ and
+dimension $k-1$. Its minimum distance is
+\begin{equation}\label{eq:selection}
+ d(R)=\max_{c\in\mathcal D_{w_*}}d_*(c)>
+ d_{\mathrm{cl}}^{\max}(w_*).
+\end{equation}
+A matching upper bound on $d_2(N,k-1)$ certifies optimality among
+all binary linear codes at those parameters.
+\end{rescorollary}
+\begin{proof}
+Row reduction preserves the projected row span. Theorem~\ref{thm:main}
+gives the parameters and identifies $d_*(c)$ with the
+residual distance. The definition of $w_*$ gives the strict
+inequality.
+\end{proof}
+
+\par\endgroup
+
+\Needspace{12\baselineskip}
+\begin{resexample}[An optimal residual of length 18]\label{sec:worked-residual}
+Let $g_1,\ldots,g_{12}$ be the generator rows of the binary $[30,12,9]$ parent.
+Consider two deletion words of weight 12. Both give the classical bound~3.
+By~\eqref{eq:identity}, a residual word has weight $(\wt(x)+\wt(x+c)-12)/2$.
+Thus a residual word of weight 3 requires two parent words of weight 9 whose sum is $c$.
+\[
+\begin{array}{l|l|c}
+\text{Deletion word }c & \text{Partner }x+c\text{ when }\wt(x)=9 & \text{Residual distance} \\ \hline
+g_1 & \text{some partner has weight }9 & (9+9-12)/2=3\\
+c_*=g_1+\cdots+g_5 & \text{all 74 partners have weight }\ge11 & \ge(20-12)/2=4
+\end{array}
+\]
+Pairs containing no word of weight 9 also have total weight at least 20.
+We therefore choose $c_*$. At deletion weights 9, 10 and 11 the best residual
+distances equal their classical bounds, so $30-12=18$ is the longest length
+at which a deletion improves the bound.
+
+\Needspace{8\baselineskip}
+Replace $g_5$ by $c_*$ and put $c_*$ first. Move its support
+$S_*=\{1,2,3,4,5,14,16,18,25,26,29,30\}$ to the left, keeping each block in coordinate order.
+\[
+\begin{array}{r@{\quad}c}
+ & \begin{array}{c@{\qquad}c}\text{delete 12 columns}&\text{retain 18 columns}\end{array}\\[-2pt]
+ & \left[\begin{array}{c|c}
+\mathtt{111111\,111111} & \mathtt{000000\,000000\,000000}\\ \hline
+\mathtt{100001\,011111} & \mathtt{000010\,001101\,100000}\\\mathtt{010001\,000011} & \mathtt{000010\,000010\,010011}\\\mathtt{001000\,001100} & \mathtt{000010\,000101\,001011}\\\mathtt{000100\,010111} & \mathtt{000000\,000011\,101010}\\\mathtt{000001\,011101} & \mathtt{100010\,000111\,010111}\\\mathtt{000001\,111010} & \mathtt{010000\,000010\,110000}\\\mathtt{000000\,111101} & \mathtt{001010\,001110\,101100}\\\mathtt{000001\,100101} & \mathtt{000110\,001011\,001011}\\\mathtt{000001\,110011} & \mathtt{000001\,000101\,111101}\\\mathtt{000001\,110100} & \mathtt{000000\,101110\,100010}\\\mathtt{000000\,111000} & \mathtt{000000\,010011\,011111}
+\end{array}\right]
+\end{array}
+\]
+The top row is $c_*$. Deletion takes it to zero, and the lower right $11\times18$ block is the residual generator. A distance of five would require $2^{11}$ disjoint radius-two balls containing $2^{11}(1+18+\binom{18}{2})>2^{18}$ vectors. The residual therefore has optimal parameters $[18,11,4]$.
+\end{resexample}
+
+\Needspace{28\baselineskip}
+\section{Residual codes obtained from BKLC parents}\label{sec:results}
+We used binary parent generators from Magma's \texttt{BestKnownLinearCode}~\cite{magma} for $2\le k\le n\le100$. Figure~\ref{fig:bklc-coverage} records whether a verified deletion improves the classical bound for each parent pair. For \BklcRemainingCount{} parent pairs, we verified directly with Magma's \texttt{MinimumDistance} that the constructed residual has distance three or four. A parent pair is counted once whenever a deletion yields a strict improvement.
+For the distance-two residuals included in the figure, the comparison uses the classical bound $d-\lfloor w/2\rfloor$ without parity rounding.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.77\linewidth]{bklc_scan_coverage.pdf}
+\captionof{figure}{Residual distance improvements over the classical bound by binary parent pair $(n,k)$, $2\le k\le n\le100$. Red marks optimal improvements. Gray denotes equality of the best recorded guarantee with the classical bound.}
+\label{fig:bklc-coverage}
+
+\end{minipage}\par\medskip
+
+Of the \BklcImprovementCount{} parent length--dimension pairs that yield a residual above the classical bound, \BklcOptimalCount{} yield an optimal residual. Within this group, \BklcIneqCount{} yield a residual of minimum distance at least three that is inequivalent to the code in the BKLC database at the same length and dimension.
+
+We checked permutation equivalence with the codes returned by \texttt{BestKnownLinearCode} at the residual length and dimension using \texttt{IsEquivalent}, comparing duals when $K>N/2$, or by exhibiting different dual weight distributions. Table~\ref{tab:first-optimal} lists the parent pairs that yield these inequivalent residuals. They give \BklcIneqTriples{} distinct residual parameter triples.
+
+\input{supplementary/parent_first_experiment/bklc_n100_paper_tables.tex}
+
+\section{Conclusion}\label{sec:conclusion}
+The support test turns a proposed residual distance into a search for a light pair in the parent. A pair below the threshold exhibits a residual word that rules out the target. Excluding every such pair certifies the target and, when it matches a distance upper bound, proves optimality. Testing deletion weights in increasing order also identifies the longest improving residual when all smaller weights have been ruled out.
+
+The Lean~4 formalization of the cutoff theorem and the target-distance test~\cite{lean4,mathlib} is available on \href{https://github.com/lee-young-jik/A-Codeword-Pair-Criterion-for-Residual-Minimum-Distance-Applications-to-Optimal-Binary-Linear-Codes/blob/2429270de625a83a37a6ae7e18a05ea315f3526a/ResidualMainTheoremCheck.lean}{GitHub}.
+
+\begingroup\footnotesize
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{dodunekov} S. M. Dodunekov,
+``Minimum block length of a linear $q$-ary code with specified dimension
+and code distance,'' \emph{Problems of Information Transmission},
+vol.~20, no.~4, pp.~239--249, 1984.
+\href{https://www.mathnet.ru/eng/ppi1152}{Math-Net.Ru record}.
+
+\bibitem{bouyukliev} I. Bouyukliev, M. Grassl, and Z. Varbanov,
+``New bounds for $n_4(k,d)$ and classification of some optimal codes
+over GF(4),'' \emph{Discrete Mathematics}, vol.~281, pp.~43--66, 2004.
+\url{https://doi.org/10.1016/j.disc.2003.11.003}.
+
+\bibitem{grassl-white} M. Grassl and G. White,
+``New good linear codes by special puncturings,'' in
+\emph{Proc. IEEE International Symposium on Information Theory (ISIT)},
+Chicago, 2004, p.~454.
+\url{https://doi.org/10.1109/ISIT.2004.1365491}.
+
+\bibitem{ohara} T. Ohara, M. Takita, and M. Morii,
+``A construction of binary punctured linear codes and a supporting
+method for best code search,'' \emph{IEICE Trans. Fundamentals},
+vol.~E105-A, no.~3, pp.~372--380, 2022.
+\url{https://doi.org/10.1587/transfun.2021TAP0007}.
+
+\bibitem{so-griesmer} M. Shi, S. Li, T. Helleseth, and J.-L. Kim,
+``Binary self-orthogonal codes which meet the Griesmer bound or have
+optimal minimum distances,'' \emph{J. Combin. Theory Ser. A},
+vol.~214, Art.~no.~106027, 2025.
+\url{https://doi.org/10.1016/j.jcta.2025.106027}.
+
+\bibitem{res-classification} S. Bouyuklieva and I. Bouyukliev,
+``Classification of linear codes by extending their residuals,'' in
+\emph{Mathematical Software -- ICMS 2020}, Springer, 2020.
+\url{https://doi.org/10.1007/978-3-030-52200-1_17}.
+
+\bibitem{freibert-kim} F. Freibert and J.-L. Kim,
+``Optimal subcodes and optimum distance profiles of self-dual codes,''
+\emph{Finite Fields and Their Applications}, vol.~25, pp.~146--164, 2014.
+\url{https://doi.org/10.1016/j.ffa.2013.09.002}.
+
+\bibitem{griesmer} J. H. Griesmer,
+``A bound for error-correcting codes,''
+\emph{IBM Journal of Research and Development}, vol.~4, no.~5,
+pp.~532--542, 1960. \url{https://doi.org/10.1147/rd.45.0532}.
+
+\bibitem{magma} W. Bosma, J. Cannon, and C. Playoust,
+``The Magma algebra system. I. The user language,''
+\emph{Journal of Symbolic Computation}, vol.~24, nos.~3--4,
+pp.~235--265, 1997. \url{https://doi.org/10.1006/jsco.1996.0125}.
+
+\bibitem{lean4} L. de Moura and S. Ullrich,
+``The Lean 4 theorem prover and programming language,''
+in \emph{Automated Deduction -- CADE 28}, LNCS vol.~12699,
+Springer, 2021, pp.~625--635.
+\url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem{mathlib} The mathlib Community,
+``The Lean mathematical library,'' in
+\emph{Proc. 9th ACM SIGPLAN International Conference on
+Certified Programs and Proofs (CPP)}, ACM, 2020, pp.~367--381.
+\url{https://doi.org/10.1145/3372885.3373824}.
+\end{thebibliography}\endgroup
+
+\end{document}

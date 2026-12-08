@@ -1,0 +1,111 @@
+{
+  "endpoint": "https://calculator.magma-maths.org/execute",
+  "source_sha256": "a7a64759352ea65db81fb66a160d94596c92f896f3b42143c585faf64946ccfb",
+  "verified": 119,
+  "responses": [
+    {
+      "success": true,
+      "stdout": "[68,31,16] weight 28: distance 4 > 2\n[69,31,16] weight 28: distance 4 > 2\n[69,32,16] weight 28: distance 4 > 2\n[70,31,16] weight 28: distance 4 > 2\n[70,32,16] weight 28: distance 4 > 2\n[70,33,16] weight 28: distance 4 > 2\n[71,31,16] weight 28: distance 4 > 2\n[71,32,16] weight 28: distance 4 > 2\n[71,33,16] weight 28: distance 4 > 2\n[71,34,16] weight 28: distance 4 > 2\n[71,35,15] weight 27: distance 4 > 2\n[72,31,16] weight 28: distance 4 > 2\n[72,32,16] weight 28: distance 4 > 2\n[72,33,16] weight 28: distance 4 > 2\n[72,34,16] weight 28: distance 4 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 1779863032,
+        "time_sec": 0.11,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    },
+    {
+      "success": true,
+      "stdout": "[72,35,16] weight 28: distance 4 > 2\n[72,36,15] weight 28: distance 3 > 1\n[73,31,16] weight 28: distance 4 > 2\n[73,32,16] weight 28: distance 4 > 2\n[73,33,16] weight 28: distance 4 > 2\n[73,34,16] weight 28: distance 4 > 2\n[73,35,16] weight 28: distance 4 > 2\n[73,36,16] weight 28: distance 4 > 2\n[74,31,16] weight 28: distance 4 > 2\n[74,32,16] weight 28: distance 4 > 2\n[74,33,16] weight 28: distance 4 > 2\n[74,34,16] weight 28: distance 4 > 2\n[74,35,16] weight 28: distance 4 > 2\n[74,36,16] weight 28: distance 4 > 2\n[75,32,16] weight 28: distance 4 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 2498261765,
+        "time_sec": 0.14,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    },
+    {
+      "success": true,
+      "stdout": "[75,33,16] weight 28: distance 4 > 2\n[75,34,16] weight 28: distance 4 > 2\n[75,35,16] weight 28: distance 4 > 2\n[75,36,16] weight 28: distance 4 > 2\n[78,38,16] weight 28: distance 4 > 2\n[79,39,16] weight 28: distance 4 > 2\n[80,39,16] weight 28: distance 4 > 2\n[80,40,16] weight 28: distance 4 > 2\n[81,39,16] weight 28: distance 4 > 2\n[81,40,16] weight 28: distance 4 > 2\n[82,40,16] weight 28: distance 4 > 2\n[82,61,8] weight 12: distance 3 > 2\n[87,62,8] weight 12: distance 3 > 2\n[88,62,8] weight 12: distance 3 > 2\n[88,63,8] weight 12: distance 3 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 2498261763,
+        "time_sec": 0.12,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    },
+    {
+      "success": true,
+      "stdout": "[88,64,8] weight 12: distance 3 > 2\n[88,65,8] weight 12: distance 3 > 2\n[88,66,8] weight 12: distance 3 > 2\n[88,67,8] weight 12: distance 3 > 2\n[88,68,8] weight 12: distance 3 > 2\n[89,44,18] weight 32: distance 4 > 2\n[89,63,8] weight 12: distance 3 > 2\n[89,64,8] weight 12: distance 3 > 2\n[89,65,8] weight 12: distance 3 > 2\n[89,66,8] weight 12: distance 3 > 2\n[89,67,8] weight 12: distance 3 > 2\n[89,68,8] weight 12: distance 3 > 2\n[89,69,8] weight 12: distance 3 > 2\n[90,44,18] weight 32: distance 3 > 2\n[90,45,18] weight 32: distance 3 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 1779863038,
+        "time_sec": 0.13,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    },
+    {
+      "success": true,
+      "stdout": "[91,39,20] weight 36: distance 4 > 2\n[91,44,18] weight 32: distance 3 > 2\n[91,45,18] weight 32: distance 3 > 2\n[92,39,20] weight 36: distance 4 > 2\n[92,40,20] weight 36: distance 4 > 2\n[92,44,18] weight 32: distance 3 > 2\n[92,45,18] weight 32: distance 3 > 2\n[93,39,20] weight 36: distance 4 > 2\n[93,40,20] weight 36: distance 4 > 2\n[93,41,20] weight 36: distance 4 > 2\n[93,44,18] weight 32: distance 3 > 2\n[93,45,18] weight 32: distance 3 > 2\n[94,39,20] weight 36: distance 4 > 2\n[94,40,20] weight 36: distance 4 > 2\n[94,41,20] weight 36: distance 4 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 1779862528,
+        "time_sec": 0.11,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    },
+    {
+      "success": true,
+      "stdout": "[94,42,20] weight 36: distance 4 > 2\n[94,44,18] weight 32: distance 3 > 2\n[94,45,18] weight 32: distance 3 > 2\n[95,40,20] weight 36: distance 4 > 2\n[95,41,20] weight 36: distance 4 > 2\n[95,42,20] weight 36: distance 4 > 2\n[95,43,20] weight 36: distance 4 > 2\n[96,40,20] weight 36: distance 4 > 2\n[96,41,20] weight 36: distance 4 > 2\n[96,42,20] weight 36: distance 4 > 2\n[96,43,20] weight 36: distance 4 > 2\n[96,44,20] weight 36: distance 4 > 2\n[96,75,8] weight 12: distance 3 > 2\n[97,40,20] weight 36: distance 4 > 2\n[97,41,20] weight 36: distance 4 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 2498261757,
+        "time_sec": 0.12,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    },
+    {
+      "success": true,
+      "stdout": "[97,42,20] weight 36: distance 4 > 2\n[97,43,20] weight 36: distance 4 > 2\n[97,44,20] weight 36: distance 4 > 2\n[97,45,20] weight 36: distance 4 > 2\n[98,40,20] weight 36: distance 4 > 2\n[98,41,20] weight 36: distance 4 > 2\n[98,42,20] weight 36: distance 4 > 2\n[98,43,20] weight 36: distance 4 > 2\n[98,44,20] weight 36: distance 4 > 2\n[98,45,20] weight 36: distance 4 > 2\n[98,46,20] weight 36: distance 4 > 2\n[99,39,20] weight 36: distance 4 > 2\n[99,40,20] weight 36: distance 4 > 2\n[99,41,20] weight 36: distance 4 > 2\n[99,42,20] weight 36: distance 4 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 2498261754,
+        "time_sec": 0.11,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    },
+    {
+      "success": true,
+      "stdout": "[99,43,20] weight 36: distance 4 > 2\n[99,44,20] weight 36: distance 4 > 2\n[99,45,20] weight 36: distance 4 > 2\n[99,46,20] weight 36: distance 4 > 2\n[99,47,20] weight 36: distance 4 > 2\n[100,40,20] weight 36: distance 4 > 2\n[100,41,20] weight 36: distance 4 > 2\n[100,42,20] weight 36: distance 4 > 2\n[100,43,20] weight 36: distance 4 > 2\n[100,44,20] weight 36: distance 4 > 2\n[100,45,20] weight 36: distance 4 > 2\n[100,46,20] weight 36: distance 4 > 2\n[100,47,20] weight 36: distance 4 > 2\n[100,48,20] weight 36: distance 4 > 2\n",
+      "exit_code": 0,
+      "truncated": false,
+      "magma": {
+        "version": "2.30-1",
+        "seed": 1779862535,
+        "time_sec": 0.13,
+        "memory": "32.09MB"
+      },
+      "warnings": []
+    }
+  ]
+}

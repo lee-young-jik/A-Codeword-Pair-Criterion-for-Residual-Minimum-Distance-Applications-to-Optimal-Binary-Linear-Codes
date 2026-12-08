@@ -1,0 +1,748 @@
+{
+  "campaign_status": "needs_algorithm_or_more_resources",
+  "resolved": 4931,
+  "unresolved": [
+    {
+      "n": 68,
+      "k": 31,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 69,
+      "k": 31,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 69,
+      "k": 32,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 70,
+      "k": 31,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 70,
+      "k": 32,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 70,
+      "k": 33,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 71,
+      "k": 31,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 71,
+      "k": 32,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 71,
+      "k": 33,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 71,
+      "k": 34,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 71,
+      "k": 35,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 72,
+      "k": 31,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 72,
+      "k": 32,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 72,
+      "k": 33,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 72,
+      "k": 34,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 72,
+      "k": 35,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 72,
+      "k": 36,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 73,
+      "k": 31,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 73,
+      "k": 32,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 73,
+      "k": 33,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 73,
+      "k": 34,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 73,
+      "k": 35,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 73,
+      "k": 36,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 74,
+      "k": 31,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 74,
+      "k": 32,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 74,
+      "k": 33,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 74,
+      "k": 34,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 74,
+      "k": 35,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 74,
+      "k": 36,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 75,
+      "k": 32,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 75,
+      "k": 33,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 75,
+      "k": 34,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 75,
+      "k": 35,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 75,
+      "k": 36,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 78,
+      "k": 38,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 79,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 80,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 80,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 81,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 81,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 82,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 82,
+      "k": 61,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 87,
+      "k": 62,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 88,
+      "k": 62,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 88,
+      "k": 63,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 88,
+      "k": 64,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 88,
+      "k": 65,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 88,
+      "k": 66,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 88,
+      "k": 67,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 88,
+      "k": 68,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 89,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 89,
+      "k": 63,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 89,
+      "k": 64,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 89,
+      "k": 65,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 89,
+      "k": 66,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 89,
+      "k": 67,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 89,
+      "k": 68,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 89,
+      "k": 69,
+      "status": "deferred",
+      "reason": "Streaming exact enumeration budget exceeded"
+    },
+    {
+      "n": 90,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 90,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 91,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 91,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 91,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 92,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 92,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 92,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 92,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 93,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 93,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 93,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 93,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 93,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 94,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 94,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 94,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 94,
+      "k": 42,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 94,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 94,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 95,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 95,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 95,
+      "k": 42,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 95,
+      "k": 43,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 96,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 96,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 96,
+      "k": 42,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 96,
+      "k": 43,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 96,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 96,
+      "k": 75,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 97,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 97,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 97,
+      "k": 42,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 97,
+      "k": 43,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 97,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 97,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 98,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 98,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 98,
+      "k": 42,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 98,
+      "k": 43,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 98,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 98,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 98,
+      "k": 46,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 39,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 42,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 43,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 46,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 99,
+      "k": 47,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 40,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 41,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 42,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 43,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 44,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 45,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 46,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 47,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    },
+    {
+      "n": 100,
+      "k": 48,
+      "status": "deferred",
+      "reason": "exceeded 300 seconds"
+    }
+  ],
+  "archive": {
+    "path": "/home/cicago/bklc-min3-campaign/exports/bklc-n100-completed-20261208-132851.zip",
+    "bytes": 2505239,
+    "sha256": "63e0e2204eb9367f2746fe0340849fd32229f2b69cc42c13b0f8baab6dc33382",
+    "snapshot_at": "2026-12-08T13:28:51.312575+09:00",
+    "max_n": 100,
+    "k_range": "1 <= k <= n <= 100",
+    "target_pairs": 5050,
+    "resolved": 4931,
+    "completion_percent": 97.6436,
+    "improvements": 2443,
+    "unresolved": 119,
+    "statuses": {
+      "dimension-zero-residual": 100,
+      "no-improvement": 2388,
+      "hit": 2443,
+      "deferred": 119
+    },
+    "snapshot_journal_read_bytes": 33560340,
+    "unresolved_rows_included": false,
+    "checks": [
+      "one completed record per (n,k)",
+      "deleted support belongs to the parent code",
+      "each exported residual generator has rank k-1",
+      "each improvement reports distance >=3 and greater than its classical bound"
+    ],
+    "limitation": "Distances are copied from the existing exact-search results; this export reconstructs generators and verifies rank and support, but does not repeat the complete minimum-distance search."
+  }
+}

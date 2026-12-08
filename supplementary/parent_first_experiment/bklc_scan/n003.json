@@ -1,0 +1,1 @@
+[{"n":3,"k":1,"d":3,"status":"dimension-zero-residual","weights_checked":0,"elapsed":0.0},{"n":3,"k":2,"d":2,"status":"no-improvement","weights_checked":1,"elapsed":2.625e-06},{"n":3,"k":3,"d":1,"status":"no-improvement","weights_checked":1,"elapsed":3e-06}]
