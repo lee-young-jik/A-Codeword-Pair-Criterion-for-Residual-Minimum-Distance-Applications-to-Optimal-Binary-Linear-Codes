@@ -44,7 +44,7 @@ A residual code is obtained by deleting the support of a nonzero codeword from e
 
 Consider two codewords of the same weight $w<2d$ in a binary $[n,k,d]$ parent. Either deletion leaves a code of length $n-w$ and dimension $k-1$. The classical distance bound is $d-\lfloor w/2\rfloor$, rounded up to an even integer if all residual weights are even. With the same parity information, the two candidates receive the same guarantee. Their actual distances can differ because they remove different coordinates. Fix a candidate $c$ and take two nonzero parent words whose sum is $c$. On each deleted coordinate exactly one word has a one. On each retained coordinate the words agree, so every remaining one counts twice toward their total weight. If their common residual word has weight $r$, the two parent weights sum to $w+2r$. Every nonzero residual word arises this way. In the length-30 example below, two candidates each remove 12 coordinates. Both give the classical bound three. For the first, two words of weight nine sum to the candidate and leave a word of weight three. For the second, no such pair exists, so the residual distance is at least four.
 
-In this paper we use this observation to choose a deletion directly from the parent. For each low-weight word $x$, there is only one possible partner with sum $c$, namely $x+c$. Checking the weights of these partners gives a number $M$ such that every pair of nonzero words with sum $c$ has total weight at least $M$. Equation~\eqref{eq:main} in Theorem~\ref{thm:main} gives the resulting distance guarantee: subtract the $w$ deleted ones from $M$, divide by two, and round up to an allowed residual weight. The bound is always at least the classical bound under the same parity information. When it is larger, we can select $c$ before building the residual generator matrix. When it reaches a known upper bound for the remaining length and dimension, the residual is optimal. We can also test smaller deletion weights first to find the longest residual that improves on the strongest classical bound at its weight. Applied to Magma's BKLC database, the criterion gives an optimal residual for each of the \BklcIneqCount{} parent length--dimension pairs in Table~\ref{tab:first-optimal}. Each residual has minimum distance at least three, exceeds the classical bound, and is permutation-inequivalent to the database code of the same length and dimension. The Lean proofs are available on \href{https://github.com/lee-young-jik/A-Codeword-Pair-Criterion-for-Residual-Minimum-Distance-Applications-to-Optimal-Binary-Linear-Codes}{GitHub}.
+In this paper we use this observation to choose a deletion directly from the parent. For each low-weight word $x$, there is only one possible partner with sum $c$, namely $x+c$. Checking the weights of these partners gives a number $M$ such that every pair of nonzero words with sum $c$ has total weight at least $M$. Equation~\eqref{eq:main} in Theorem~\ref{thm:main} gives the resulting distance guarantee: subtract the $w$ deleted ones from $M$, divide by two, and round up to an allowed residual weight. The bound is always at least the classical bound under the same parity information. When it is larger, we can select $c$ before building the residual generator matrix. When it reaches a known upper bound for the remaining length and dimension, the residual is optimal. We can also test smaller deletion weights first to find the longest residual that improves on the strongest classical bound at its weight. Applied to Magma's BKLC database, the criterion gives an optimal residual for each of the \BklcIneqCount{} parent length--dimension pairs in Table~\ref{tab:first-optimal}. Each residual has minimum distance at least three, exceeds the classical bound, and is permutation-inequivalent to the database code of the same length and dimension. The Lean proofs and computational data are available on \href{https://github.com/lee-young-jik/A-Codeword-Pair-Criterion-for-Residual-Minimum-Distance-Applications-to-Optimal-Binary-Linear-Codes}{GitHub}.
 
 \Needspace{10\baselineskip}
 \section{Preliminaries}\label{sec:preliminaries}
@@ -323,7 +323,7 @@ The top row is $c_*$. Deletion takes it to zero, and the lower right $11\times18
 
 \Needspace{28\baselineskip}
 \section{Residual codes obtained from BKLC parents}\label{sec:results}
-We used binary parent generators from Magma's \texttt{BestKnownLinearCode}~\cite{magma} for $2\le k\le n\le100$. Figure~\ref{fig:bklc-coverage} records whether a verified deletion improves the classical bound for each parent pair. For \BklcRemainingCount{} parent pairs, we verified directly with Magma's \texttt{MinimumDistance} that the constructed residual has distance three or four. A parent pair is counted once whenever a deletion yields a strict improvement.
+We used binary parent generators from Magma's \texttt{BestKnownLinearCode}~\cite{magma} for $2\le k\le n\le100$. We checked optimality against the upper bounds for binary linear codes in Grassl's tables~\cite{codetables}. Figure~\ref{fig:bklc-coverage} records whether a verified deletion improves the classical bound for each parent pair. For \BklcRemainingCount{} parent pairs, we verified directly with Magma's \texttt{MinimumDistance} that the constructed residual has distance three or four. A parent pair is counted once whenever a deletion yields a strict improvement.
 Each distance-two residual counted as an improvement has a generator row of odd weight. Its parity-adjusted classical bound is therefore $d-\lfloor w/2\rfloor$.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
@@ -336,7 +336,7 @@ Each distance-two residual counted as an improvement has a generator row of odd 
 
 Of the \BklcImprovementCount{} parent length--dimension pairs that yield a residual above the classical bound, \BklcOptimalCount{} yield an optimal residual. Within this group, \BklcIneqCount{} yield a residual of minimum distance at least three that is inequivalent to the code in the BKLC database at the same length and dimension.
 
-We checked permutation equivalence with the codes returned by \texttt{BestKnownLinearCode} at the residual length and dimension using \texttt{IsEquivalent}, comparing duals when $K>N/2$. Different dual weight distributions also certify inequivalence, since coordinate permutations preserve these distributions. Table~\ref{tab:first-optimal} lists the parent pairs that yield these inequivalent residuals. They give \BklcIneqTriples{} distinct residual parameter triples. The data for Figure~\ref{fig:bklc-coverage} and Table~\ref{tab:first-optimal} are available in~\cite{proof-data}.
+We checked permutation equivalence with the codes returned by \texttt{BestKnownLinearCode} at the residual length and dimension using \texttt{IsEquivalent}, comparing duals when $K>N/2$. Different dual weight distributions also certify inequivalence, since coordinate permutations preserve these distributions. Table~\ref{tab:first-optimal} lists the parent pairs that yield these inequivalent residuals. They give \BklcIneqTriples{} distinct residual parameter triples.
 
 \clearpage
 \input{supplementary/parent_first_experiment/bklc_n100_paper_tables.tex}
@@ -381,7 +381,7 @@ vol.~214, Art.~no.~106027, 2025.
 
 \bibitem{res-classification} S. Bouyuklieva and I. Bouyukliev,
 ``Classification of linear codes by extending their residuals,'' in
-\emph{Mathematical Software -- ICMS 2020}, Springer, 2020.
+\emph{Mathematical Software -- ICMS 2020}, LNCS, vol.~12097, pp.~173--180, Springer, 2020.
 \url{https://doi.org/10.1007/978-3-030-52200-1_17}.
 
 \bibitem{freibert-kim} F. Freibert and J.-L. Kim,
@@ -399,7 +399,7 @@ pp.~532--542, 1960. \url{https://doi.org/10.1147/rd.45.0532}.
 \emph{Journal of Symbolic Computation}, vol.~24, nos.~3--4,
 pp.~235--265, 1997. \url{https://doi.org/10.1006/jsco.1996.0125}.
 
-\bibitem{proof-data} \emph{A Codeword-Pair Criterion for Residual Minimum Distance with Applications to Optimal Binary Linear Codes}, Lean proofs and computational data, 2026. Available from \url{https://github.com/lee-young-jik/A-Codeword-Pair-Criterion-for-Residual-Minimum-Distance-Applications-to-Optimal-Binary-Linear-Codes}.
+\bibitem{codetables} M. Grassl, \emph{Bounds on the minimum distance of linear codes and quantum codes}, binary linear code tables. \url{https://www.codetables.de/}.
 \end{thebibliography}\endgroup
 
 \end{document}
