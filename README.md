@@ -2,6 +2,14 @@
 
 [Final manuscript (PDF)](best_known_residual_codes_from_good_codes.pdf) · [LaTeX source](best_known_residual_codes_from_good_codes.tex) · [Lean proof](ResidualMainTheoremCheck.lean)
 
+## Code generators
+
+[Table 1 generators](codes/table1.jsonl) lists the 168 residual codes in printed row order. [Figure 1 improvements](codes/residuals.jsonl) contains one constructed residual for each of the 2,854 improving parent pairs, including the table entries. [Worked examples](codes/examples.json) gives both deletions for the length-30 parent and the separate length-143 cutoff example.
+
+Each JSONL line is one JSON object. `parent` and `output` are length, dimension and minimum distance. The strings in `generator` are binary generator rows in coordinate order. `deleted` gives one-based parent coordinates. `table1_row` is the printed row number, or null for a figure-only entry. Distances in the survey catalog are from the saved computational records.
+
+Rebuild the catalogs from the saved generators and deletion witnesses with `python3 supplementary/parent_first_experiment/export_codes.py`. This checks the deletion supports, residual dimensions and table parameters, and enumerates the three worked example codes.
+
 ## GitHub upload contents
 
 | Material | Files |

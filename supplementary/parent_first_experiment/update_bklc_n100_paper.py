@@ -23,7 +23,7 @@ def csv_rows(archive, filename):
 
 
 def coverage(status, optimal_parents, max_n, destination):
-    labels = ["Optimal", "Other strict improvements", "Same as classical bound"]
+    labels = ["Optimal", "Other strict improvements", "Best recorded bound equals classical bound"]
     colors = ["#c61e32", "#91b4cb", "#dce0e3"]
     if "bounded-unresolved" in status.values():
         labels.append("Unresolved after bounded search")
@@ -75,6 +75,7 @@ def short_distance_improvements(data_dir, max_n, bounds):
             for word in parent["rows"]
         )
         assert len(basis) == K
+        assert any(g.bit_count() % 2 for g in basis.values()), "Expected an odd-weight residual word"
         # The unit-vector syndromes detect all codewords of weight one or two.
         syndromes = [basis[j] ^ (1 << j) if j in basis else 1 << j for j in range(N)]
         actual_distance = 1 if 0 in syndromes else 2 if len(set(syndromes)) < N else 3
